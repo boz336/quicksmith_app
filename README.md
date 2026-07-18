@@ -1,22 +1,38 @@
-# QuickSmith-Py
+# QuickSmith-Py RF Workspace
 
-A browser-hosted Python matching-network tool inspired by the interaction style
-of Nathan Iyer's QuickSmith. This is an independent implementation.
+A compact Streamlit Smith-chart matching tool arranged like an RF design workspace rather than a long web form.
 
-## First-release features
+## Main layout
 
-- Live Smith chart with the load, intermediate nodes, and final input impedance
-- Load entry as `R + jX` or reflection coefficient
-- Adjustable design frequency and reference impedance
-- Interactive, reorderable ladder network
-- Series R, L, and C
-- Shunt R, L, and C
-- Transmission-line sections
-- Shunt open and shorted stubs
-- Frequency-sweep locus on the Smith chart
-- Return loss, VSWR, mismatch loss, and input impedance
-- Per-node impedance table
-- Complete design save/load using JSON
+- Graphical source-to-load matching schematic on the left
+- Compact tuning controls directly under each element
+- Smith chart permanently visible beside the network
+- Input impedance, VSWR, return loss, and reflection coefficient above the chart
+- No need to scroll between an element control and the Smith chart during normal tuning
+
+## Supported elements
+
+- Series L, C, and R
+- Shunt L, C, and R
+- Transmission line
+- Shunt open stub
+- Shunt shorted stub
+
+The compact workspace supports up to four elements, which covers common L, Pi, T, and short cascaded matching networks without making the editor unreadable.
+
+## Network convention
+
+The schematic is displayed in the normal RF-design direction:
+
+```text
+SOURCE -> E1 -> E2 -> ... -> LOAD
+```
+
+The Smith-chart transformation is calculated from the load back toward the source, so chart markers appear in this order:
+
+```text
+Load -> En -> ... -> E2 -> E1
+```
 
 ## Run locally
 
@@ -27,41 +43,20 @@ streamlit run streamlit_app.py
 
 ## Deploy on Streamlit Community Cloud
 
-1. Create a GitHub repository.
-2. Upload `streamlit_app.py`, `smith_math.py`, `requirements.txt`, and `README.md`.
-3. In Streamlit Community Cloud, select the repository and branch.
-4. Set the main file path to `streamlit_app.py`.
-5. Deploy.
+Upload these files to a GitHub repository:
 
-## Calculation convention
+- `streamlit_app.py`
+- `smith_math.py`
+- `requirements.txt`
+- `README.md`
 
-The matching network is evaluated from the load toward the source.
+Set the Streamlit main file to `streamlit_app.py`.
 
-For a lossless transmission line:
+## Current model limitations
 
-```text
-Zin = Zc × (ZL + j Zc tan θ) / (Zc + j ZL tan θ)
-```
-
-During a sweep:
-
-```text
-θ(f) = θ(f0) × f/f0
-```
-
-## Current limitations
-
-- Ideal components only
+- Ideal lumped elements
 - Frequency-independent load impedance
+- Lossless transmission lines and stubs
+- No component Q, SRF, or parasitic model yet
 - No Touchstone import yet
 - No automatic matching synthesis yet
-- No component Q, ESR, self-resonance, or package parasitics yet
-
-## Logical next additions
-
-- Component Q and parasitic models
-- `.s1p` load import
-- Automatic L-match synthesis
-- Constant-Q and admittance overlays
-- Undo/redo
-- SPICE and Qucs-S export
